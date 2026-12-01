@@ -1,0 +1,69 @@
+/* Halaman pengaturan (kelola pengguna, ganti password) - WebGIS SDA NTT */
+:root {
+  --navy: #1b2a4a; --navy-2: #22355c; --accent: #f5a623; --danger: #e5484d; --ok: #2e8b57;
+  --bg: #eef2f6; --panel: #ffffff; --panel-2: #f6f8fb; --text: #1c2b36; --muted: #5b6b78; --line: #dde4ea;
+}
+:root[data-theme="dark"] {
+  --bg: #0f182b; --panel: #18233a; --panel-2: #22304d; --text: #e6ecf5; --muted: #9aa9bf; --line: #2f3f5f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 14px; color: var(--text); background: var(--bg); min-height: 100vh; }
+a { color: inherit; }
+
+.atas { background: var(--navy); color: #fff; border-bottom: 3px solid var(--accent); }
+.atas .isi { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.atas img { width: 36px; height: 36px; border-radius: 6px; background: #fff; object-fit: contain; }
+.atas h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+.atas p { margin: 0; font-size: 11px; color: #c9d3e3; letter-spacing: .04em; }
+.atas nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.atas nav a, .atas nav button {
+  color: #fff; text-decoration: none; font: inherit; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.25); background: transparent; cursor: pointer;
+}
+.atas nav a:hover, .atas nav button:hover, .atas nav a.on { background: rgba(255,255,255,.12); border-color: var(--accent); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+h2 { margin: 4px 0 4px; font-size: 20px; }
+.sub { margin: 0 0 16px; color: var(--muted); }
+.kartu { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.baris-judul { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.pesan { padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; border-left: 4px solid var(--ok); background: rgba(46,139,87,.12); }
+.pesan.salah { border-color: var(--danger); background: rgba(229,72,77,.12); }
+.sandi-baru { padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; border: 2px dashed var(--accent); background: rgba(245,166,35,.1); }
+.sandi-baru code { font-size: 16px; font-weight: 800; letter-spacing: .05em; padding: 2px 8px; background: var(--panel); border-radius: 4px; user-select: all; }
+
+.tabel-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--panel-2); }
+td.aksi { white-space: normal; }
+td.aksi .aksi-isi { display: flex; gap: 6px; align-items: center; }
+tr.nonaktif td { opacity: .55; }
+.lencana { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 700; color: #fff; }
+.p-admin { background: #b03a3a; } .p-editor { background: #1f78b4; } .p-tamu { background: #6c7a89; }
+.aktif-ya { color: var(--ok); font-weight: 700; } .aktif-tidak { color: var(--danger); font-weight: 700; }
+.kecil { font-size: 12px; color: var(--muted); }
+
+.btn { display: inline-block; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel-2);
+  color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.utama { background: var(--navy); color: #fff; border-color: var(--navy); }
+:root[data-theme="dark"] .btn.utama { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+.btn.bahaya { color: var(--danger); }
+.btn.kecil { padding: 5px 10px; font-size: 12px; }
+form.inline { display: inline; }
+
+.form { max-width: 520px; }
+.form label { display: block; font-size: 12px; font-weight: 700; margin: 0 0 14px; }
+.form label span { display: block; margin-bottom: 5px; }
+.form input[type=text], .form input[type=email], .form input[type=password], .form select {
+  width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2);
+  color: var(--text); font: inherit; font-weight: 400;
+}
+.form input:focus, .form select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,166,35,.2); }
+.form .cek { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.form .catatan { font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.form .galat { color: var(--danger); font-weight: 400; font-size: 12px; margin-top: 4px; }
+.form .tombol { display: flex; gap: 8px; margin-top: 6px; }

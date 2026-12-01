@@ -1,0 +1,24 @@
+# WebGIS SDA NTT — pengaman bila folder project berada di dalam htdocs Apache (XAMPP).
+# Hanya folder public/ yang boleh diakses dari web. Semua permintaan diarahkan ke public/,
+# sehingga .env, storage/ (foto, log, AKUN_AWAL_RAHASIA.txt), vendor/, database/ dll. tidak bisa diunduh.
+# Di server produksi sebaiknya DocumentRoot / Alias langsung menunjuk ke folder public (lihat DEPLOY.md).
+
+Options -Indexes
+
+# tolak semua file berawalan titik (.env, .git, .htaccess) di mana pun
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Alamat aplikasi: http://localhost/webgis-sda-ntt/public/  (alamat lain dialihkan ke sana)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # %1 = awalan URL folder ini (mis. /webgis-sda-ntt/), dihitung otomatis
+    RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ %1public/$1 [R=302,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
