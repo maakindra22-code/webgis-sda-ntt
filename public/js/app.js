@@ -283,6 +283,10 @@
     // tambah = tambahan tebal garis batas (px), dash = pola garis
     { key: "batas_negara",    label: "Batas Negara RI – Timor Leste", jenis: "batas", warna: "#000000", aktif: true, cnt: "RI–TL", tambah: 1.2, dash: "12 4 2 4" },
     { key: "batas_kabupaten", label: "Batas Kabupaten/Kota",     jenis: "batas", warna: "#000000", aktif: true, cnt: "22", tambah: 0, dash: "8 5" },
+    // Pos hidrologi BBWS NT II (tools/convert_pos_hidrologi.py dari Excel "Jurnal Data Infrastruktur Pos ...")
+    { key: "pos_curah_hujan", label: "Pos Curah Hujan (PCH)",     jenis: "pos",  warna: "#1f6fd1", ikon: "ch" },
+    { key: "pos_duga_air",    label: "Pos Duga Air (PDA)",        jenis: "pos",  warna: "#00897b", ikon: "da" },
+    { key: "pos_klimatologi", label: "Pos Klimatologi",           jenis: "pos",  warna: "#e07b00", ikon: "kl" },
     { key: "wilayah_sungai",  label: "Wilayah Sungai (5 WS)",     jenis: "ws",   warna: "#6a3d9a" },
     { key: "das_noelmina",    label: "DAS WS Noelmina",           jenis: "das",  warna: "#d62f6f" },
     { key: "das_benanain",    label: "DAS WS Benanain",           jenis: "das",  warna: "#7b4fc9" },
@@ -429,7 +433,60 @@
     return lyr;
   }
 
+  // ---------- Pos hidrologi: simbol SVG + popup ----------
+  var GLIF_POS = {
+    // tetes hujan
+    ch: '<path d="M12 5.5c-2.6 3.4-4.2 5.8-4.2 7.7a4.2 4.2 0 0 0 8.4 0c0-1.9-1.6-4.3-4.2-7.7z" fill="#fff"/>',
+    // papan duga + gelombang air
+    da: '<rect x="10.6" y="4.8" width="2.8" height="10" rx=".6" fill="#fff"/><path d="M11 7.4h1.6M11 10h1.6M11 12.6h1.6" stroke="' +
+        'currentColor" stroke-width=".9"/><path d="M5.5 16.6q1.6-1.4 3.2 0t3.3 0 3.3 0 3.2 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>',
+    // matahari
+    kl: '<circle cx="12" cy="12" r="3.2" fill="#fff"/><g stroke="#fff" stroke-width="1.6" stroke-linecap="round">' +
+        '<path d="M12 5.2v1.6M12 17.2v1.6M5.2 12h1.6M17.2 12h1.6M7.2 7.2l1.1 1.1M15.7 15.7l1.1 1.1M7.2 16.8l1.1-1.1M15.7 8.3l1.1-1.1"/></g>'
+  };
+  function svgPos(t, tele, ukuran) {
+    return '<svg viewBox="0 0 24 24" width="' + ukuran + '" height="' + ukuran + '" style="color:' + t.warna + '" aria-hidden="true">' +
+      '<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="' + t.warna + '" stroke="#fff" stroke-width="2"/>' + GLIF_POS[t.ikon] +
+      (tele ? '<circle cx="19.5" cy="4.5" r="3.6" fill="#2fbf71" stroke="#fff" stroke-width="1.4"/>' : "") + "</svg>";
+  }
+  function popupPos(p, t, sumber) {
+    var baris = function (l, v) { return v ? "<tr><td>" + l + "</td><td>" + v + "</td></tr>" : ""; };
+    var sensor = (p.sensor || []).map(function (s) {
+      return '<span class="badge" style="background:' + (/telemetri/i.test(s) ? "#2fbf71" : /otomatik/i.test(s) ? "#1f78b4" : "#6c7a89") + '">' + esc(s) + "</span>";
+    }).join(" ");
+    var c = p._xy;
+    return '<div class="pp"><div class="kat" style="color:' + t.warna + '">' + svgPos(t, false, 14) + " " + esc(t.label) + "</div>" +
+      "<h3>" + esc(p.n) + "</h3><table>" +
+      baris("Kode Integrasi", esc(p.id)) + baris("Wilayah Sungai", esc(p.ws)) + baris("DAS", esc(p.das)) +
+      baris("Kabupaten/Kota", esc(p.kab)) + baris("Kecamatan", esc(p.kec)) + baris("Kelurahan/Desa", esc(p.kel)) +
+      baris("Jenis sensor", sensor) +
+      baris("Koordinat", c ? c[1].toFixed(6) + ", " + c[0].toFixed(6) : "") +
+      '</table><div class="src">Sumber: ' + esc(sumber || "Jurnal Data Infrastruktur Pos Hidrologi BBWS NT II") + "</div></div>";
+  }
+  function buatLayerPos(t, data) {
+    var ikon = {};
+    [false, true].forEach(function (tele) {
+      ikon[tele] = L.divIcon({ className: "pos-ikon", html: svgPos(t, tele, 22),
+        iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -11], tooltipAnchor: [0, -11] });
+    });
+    // "2026.12.05 Jurnal Data Infrastruktur Pos Duga Air - Balai Besar ... Ii.xlsx" -> "Jurnal Data Infrastruktur Pos Duga Air, BBWS NT II (05-12-2026)"
+    var sumber = (data.sumber || "").replace(/\.xlsx$/i, "")
+      .replace(/^(\d{4})\.(\d{2})\.(\d{2}) (.*?) - Balai Besar.*$/i, "$4, BBWS NT II ($3-$2-$1)");
+    return L.geoJSON(data, {
+      pointToLayer: function (f, ll) {
+        f.properties._xy = f.geometry.coordinates;
+        return L.marker(ll, { icon: ikon[!!f.properties.tele], keyboard: false, zIndexOffset: -500 });
+      },
+      onEachFeature: function (f, l) {
+        l.bindTooltip(esc(f.properties.n) + ' <small>(' + esc(t.label.replace(/ \(.*\)$/, "")) +
+          (f.properties.tele ? " · telemetri" : "") + ")</small>", { direction: "top" });
+        l.bindPopup(function () { return popupPos(f.properties, t, sumber); }, { maxWidth: 320 });
+      }
+    });
+  }
+
   function buatLayerTematik(t, data) {
+    if (t.jenis === "pos") return buatLayerPos(t, data);
     if (t.jenis === "ws" || t.jenis === "das") return buatLayerPoligonWilayah(t, data);
     if (t.jenis === "batas") {
       // Garis batas antar kab/kota: putus-putus hitam di atas "halo" putih agar jelas di semua peta dasar.
@@ -480,7 +537,9 @@
 
   TEMATIK.forEach(function (t) {
     var li = document.createElement("li");
-    var sw = t.jenis === "ws"
+    var sw = t.jenis === "pos"
+      ? '<span class="sw-pos">' + svgPos(t, false, 16) + "</span>"
+      : t.jenis === "ws"
       ? '<span class="sw-poly sw-ws"></span>'
       : t.jenis === "das"
       ? '<span class="sw-poly" style="border-color:' + t.warna + ";background:" + t.warna + '1f;border-width:1px"></span>'

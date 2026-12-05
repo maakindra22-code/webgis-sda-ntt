@@ -60,6 +60,11 @@ Semua peran bisa mengganti password sendiri (menu akun → Ganti password).
   akun yang punya riwayat tidak bisa dihapus (nonaktifkan saja).
 - `.htaccess` di akar project: tolak dotfile, alihkan semua ke `public/` (melindungi `.env` & `storage/` di htdocs).
 
+## Pos hidrologi
+- Layer `pos_curah_hujan`, `pos_duga_air`, `pos_klimatologi` (104 titik) = file di `storage/app/private/layer/`,
+  disalin oleh `webgis:impor` dari project statis (dibuat `tools/convert_pos_hidrologi.py`). Simbol & popup di `public/js/app.js`.
+  Di server: salin 3 file itu ke `storage/app/private/layer/` server (tidak ikut git).
+
 ## Tahapan
 - [x] Tahap 1–2: project, database, migrasi, impor data & akun awal
 - [x] Tahap 3: route data berlogin (titik, garis, kamus, SINBAD, layer tematik)
