@@ -287,6 +287,8 @@
     { key: "pos_curah_hujan", label: "Pos Curah Hujan (PCH)",     jenis: "pos",  warna: "#1f6fd1", ikon: "ch" },
     { key: "pos_duga_air",    label: "Pos Duga Air (PDA)",        jenis: "pos",  warna: "#00897b", ikon: "da" },
     { key: "pos_klimatologi", label: "Pos Klimatologi",           jenis: "pos",  warna: "#e07b00", ikon: "kl" },
+    // Bahaya banjir InaRISK BNPB (tools/convert_bahaya_banjir.py: vektorisasi raster Indeks Bahaya Banjir)
+    { key: "bahaya_banjir",   label: "Bahaya Banjir (InaRISK BNPB)", jenis: "bahaya", warna: "#e65100" },
     { key: "wilayah_sungai",  label: "Wilayah Sungai (5 WS)",     jenis: "ws",   warna: "#6a3d9a" },
     { key: "das_noelmina",    label: "DAS WS Noelmina",           jenis: "das",  warna: "#d62f6f" },
     { key: "das_benanain",    label: "DAS WS Benanain",           jenis: "das",  warna: "#7b4fc9" },
@@ -311,7 +313,7 @@
   function titikKeAtas() {
     // urutan gambar di canvas: Wilayah Sungai (bawah) -> DAS -> poligon DI -> sungai -> batas kab/kota
     // -> garis pengaman pantai/pengendali banjir
-    ["ws", "das", "poly", "line", "batas"].forEach(function (jenis) {
+    ["ws", "das", "bahaya", "poly", "line", "batas"].forEach(function (jenis) {
       TEMATIK.forEach(function (t) {
         if (t.jenis === jenis && tematikLayer[t.key] && map.hasLayer(tematikLayer[t.key])) {
           tematikLayer[t.key].eachLayer(function (l) { if (l.bringToFront) l.bringToFront(); });
@@ -485,7 +487,33 @@
     });
   }
 
+  // ---------- Bahaya banjir InaRISK: poligon per kelas per kab/kota ----------
+  var WARNA_BAHAYA = { 1: "#f2c200", 2: "#f57c00", 3: "#d32f2f" };
+  function buatLayerBahaya(t, data) {
+    var tgl = data.diambil ? new Date(data.diambil).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
+    return L.geoJSON(data, {
+      renderer: rendererTematik,
+      style: function (f) {
+        var c = WARNA_BAHAYA[f.properties.k] || "#999";
+        return { color: c, weight: 0.6, opacity: 0.9, fillColor: c, fillOpacity: 0.45 };
+      },
+      onEachFeature: function (f, l) {
+        var p = f.properties, c = WARNA_BAHAYA[p.k];
+        l.bindTooltip("Bahaya banjir " + esc(p.t) + " <small>(" + esc(p.kab) + ")</small>", { sticky: true });
+        l.bindPopup('<div class="pp"><div class="kat" style="color:' + c + '">Bahaya Banjir · InaRISK BNPB</div>' +
+          '<h3><span class="badge" style="background:' + c + '">' + esc(p.t) + "</span> " + esc(p.kab) + "</h3><table>" +
+          "<tr><td>Kelas bahaya</td><td>" + esc(p.k) + " (" + esc(p.t) + ")</td></tr>" +
+          "<tr><td>Luas kelas ini di kab/kota</td><td>" + (p.ha != null ? p.ha.toLocaleString("id-ID") + " ha" : "–") + "</td></tr>" +
+          '</table><div class="src">Sumber: InaRISK BNPB, Indeks Bahaya Banjir; poligon hasil vektorisasi raster' +
+          (tgl ? " (diambil " + esc(tgl) + ")" : "") + ". Bukan data vektor resmi.</div></div>", { maxWidth: 300 });
+        l.on("mouseover", function () { l.setStyle({ weight: 1.6, fillOpacity: 0.6 }); });
+        l.on("mouseout", function () { l.setStyle({ weight: 0.6, fillOpacity: 0.45 }); });
+      }
+    });
+  }
+
   function buatLayerTematik(t, data) {
+    if (t.jenis === "bahaya") return buatLayerBahaya(t, data);
     if (t.jenis === "pos") return buatLayerPos(t, data);
     if (t.jenis === "ws" || t.jenis === "das") return buatLayerPoligonWilayah(t, data);
     if (t.jenis === "batas") {
@@ -537,7 +565,9 @@
 
   TEMATIK.forEach(function (t) {
     var li = document.createElement("li");
-    var sw = t.jenis === "pos"
+    var sw = t.jenis === "bahaya"
+      ? '<span class="sw-poly sw-bahaya" title="Kuning = Rendah, Oranye = Sedang, Merah = Tinggi"></span>'
+      : t.jenis === "pos"
       ? '<span class="sw-pos">' + svgPos(t, false, 16) + "</span>"
       : t.jenis === "ws"
       ? '<span class="sw-poly sw-ws"></span>'

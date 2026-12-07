@@ -104,6 +104,9 @@ button { font: inherit; cursor: pointer; }
 }
 [data-theme="dark"] .sw-batas { box-shadow: 0 0 0 2px rgba(255,255,255,.8); }
 .sw-poly { width: 18px; height: 14px; border: 2px solid; border-radius: 3px; flex: none; }
+/* Bahaya banjir InaRISK: kuning Rendah, oranye Sedang, merah Tinggi */
+.sw-bahaya { border-width: 1px; border-color: #b0480c;
+  background: linear-gradient(90deg, #f2c200aa 0 33%, #f57c00aa 33% 66%, #d32f2faa 66%); }
 /* Pos hidrologi (simbol SVG; titik hijau kecil = telemetri) */
 .sw-pos { display: inline-flex; width: 18px; justify-content: center; flex: none; }
 .sw-pos svg, .pp .kat svg { vertical-align: -2px; }

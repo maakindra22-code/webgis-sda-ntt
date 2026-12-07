@@ -65,6 +65,10 @@ Semua peran bisa mengganti password sendiri (menu akun → Ganti password).
   disalin oleh `webgis:impor` dari project statis (dibuat `tools/convert_pos_hidrologi.py`). Simbol & popup di `public/js/app.js`.
   Di server: salin 3 file itu ke `storage/app/private/layer/` server (tidak ikut git).
 
+## Bahaya banjir InaRISK
+- Layer `bahaya_banjir` (65 poligon kelas × kab/kota, ±3,4 MB) = file di `storage/app/private/layer/`, disalin oleh
+  `webgis:impor` dari project statis (dibuat `tools/convert_bahaya_banjir.py`). Di server: salin file itu (tidak ikut git).
+
 ## Tahapan
 - [x] Tahap 1–2: project, database, migrasi, impor data & akun awal
 - [x] Tahap 3: route data berlogin (titik, garis, kamus, SINBAD, layer tematik)
