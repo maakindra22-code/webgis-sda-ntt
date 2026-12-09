@@ -96,6 +96,7 @@
     <div class="toolbar" role="toolbar" aria-label="Alat peta">
       <button id="tZoomIn" title="Perbesar">+</button>
       <button id="tZoomOut" title="Perkecil">−</button>
+      <button id="tKoordinat" title="Cari koordinat (DD, DMS, UTM, Google Maps, GeoJSON)" aria-label="Cari koordinat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
       <button id="tHome" title="Tampilkan seluruh NTT">⌂</button>
       <button id="tBasemap" title="Ganti peta dasar">▦</button>
       <button id="tFull" title="Layar penuh">⛶</button>
@@ -142,6 +143,7 @@
   <script src="{{ route('data.js', 'koreksi') }}"></script>
   <script src="{{ route('data.js', 'sinbad') }}"></script>
   <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}"></script>
+  <script src="{{ asset('js/koordinat.js') }}?v={{ filemtime(public_path('js/koordinat.js')) }}"></script>
   <script src="{{ asset('js/edit.js') }}?v={{ filemtime(public_path('js/edit.js')) }}"></script>
 </body>
 </html>

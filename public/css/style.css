@@ -141,6 +141,69 @@ button { font: inherit; cursor: pointer; }
   background: var(--panel); color: var(--text); font-size: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.25);
 }
 .toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+.toolbar button.on { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.toolbar button svg { display: block; margin: auto; }
+
+/* Cari Koordinat (js/koordinat.js) - panel di kiri toolbar */
+.koord-panel {
+  position: absolute; top: 12px; right: 56px; z-index: 1002; width: 340px; max-width: calc(100% - 72px);
+  max-height: calc(100% - 24px); display: flex; flex-direction: column; background: var(--panel); color: var(--text);
+  border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.3); border-top: 3px solid var(--accent); overflow: hidden;
+}
+.koord-panel[hidden] { display: none; }
+.kd-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--navy); color: #fff; font-size: 13px; }
+.kd-tutup { background: none; border: 0; color: #fff; font-size: 15px; cursor: pointer; }
+.kd-body { padding: 10px 12px 12px; overflow-y: auto; font-size: 12px; }
+.kd-body textarea {
+  width: 100%; resize: vertical; min-height: 44px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel-2); color: var(--text); font: 12px/1.4 Consolas, monospace;
+}
+.kd-body textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,166,35,.25); }
+.kd-opsi { display: flex; gap: 8px; margin-top: 8px; }
+.kd-opsi label { flex: 1; display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.kd-opsi label[hidden] { display: none; }
+.kd-opsi select { padding: 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel-2); color: var(--text); font-size: 12px; }
+.kd-tombol { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.kd-btn {
+  flex: 1; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); color: var(--text);
+  font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
+}
+.kd-btn:hover { border-color: var(--accent); }
+.kd-btn.utama { background: var(--navy); color: #fff; border-color: var(--navy); }
+[data-theme="dark"] .kd-btn.utama { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+.kd-pesan { margin-top: 8px; padding: 7px 9px; border-radius: 6px; border-left: 3px solid #2e8b57; background: rgba(46,139,87,.12); }
+.kd-pesan.salah { border-color: #e5484d; background: rgba(229,72,77,.12); color: #c62828; }
+[data-theme="dark"] .kd-pesan.salah { color: #ff8a8d; }
+.kd-hasil { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.kd-format { color: var(--muted); }
+.kd-format b { color: var(--text); }
+.kd-catatan { margin-top: 4px; color: var(--muted); font-style: italic; }
+.kd-catatan.peringatan { color: #b06a00; font-style: normal; font-weight: 600; }
+.kd-latlon { display: flex; gap: 8px; margin: 8px 0; }
+.kd-latlon div { flex: 1; background: var(--panel-2); border-radius: 6px; padding: 6px 8px; }
+.kd-latlon small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.kd-latlon b { font: 700 14px Consolas, monospace; }
+.kd-tabel { width: 100%; border-collapse: collapse; }
+.kd-tabel th { text-align: left; width: 58px; color: var(--muted); font-weight: 600; padding: 4px 4px 4px 0; vertical-align: top; }
+.kd-tabel td { padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.kd-tabel code { font: 11.5px Consolas, monospace; word-break: break-all; }
+.kd-salin { border: 1px solid var(--line); background: var(--panel-2); color: var(--text); border-radius: 4px; width: 26px; height: 22px; cursor: pointer; margin-left: 4px; }
+.kd-salin:hover { border-color: var(--accent); }
+.kd-salin.ok { background: #2e8b57; color: #fff; border-color: #2e8b57; }
+.kd-dekat { margin-top: 8px; color: var(--muted); }
+.kd-dekat a { color: var(--accent); font-weight: 700; }
+.kd-contoh { margin-top: 10px; }
+.kd-contoh summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.kd-contoh ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.kd-contoh li button {
+  width: 100%; display: flex; flex-direction: column; gap: 1px; text-align: left; padding: 5px 7px; margin-bottom: 4px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--panel-2); color: var(--text); cursor: pointer;
+}
+.kd-contoh li button:hover { border-color: var(--accent); }
+.kd-contoh li span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.kd-contoh li code { font: 11px Consolas, monospace; word-break: break-all; }
+.kd-contoh p { color: var(--muted); margin: 6px 0 0; }
+.leaflet-marker-icon.kd-penanda { background: none; border: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
 
 .coord {
   position: absolute; left: 12px; bottom: 30px; z-index: 800; background: var(--panel); color: var(--text);
@@ -376,11 +439,12 @@ textarea.k-input { resize: vertical; min-height: 34px; }
   .ver { display: none; }
   .filterbar select { width: 130px; }
   .filterbar .cari { width: 160px; }
+  .koord-panel { width: auto; left: 10px; right: 56px; max-width: none; }
 }
 
 /* ================= CETAK ================= */
 @media print {
-  .filterbar, .toolbar, .fab-menu, .panel, .theme-toggle, .btn-kelola, .akun, .coord, .lightbox { display: none !important; }
+  .filterbar, .toolbar, .fab-menu, .panel, .theme-toggle, .btn-kelola, .akun, .coord, .lightbox, .koord-panel { display: none !important; }
   html, body { overflow: visible; height: auto; }
   .map-wrap { height: 90vh; }
 }

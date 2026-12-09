@@ -69,6 +69,10 @@ Semua peran bisa mengganti password sendiri (menu akun → Ganti password).
 - Layer `bahaya_banjir` (65 poligon kelas × kab/kota, ±3,4 MB) = file di `storage/app/private/layer/`, disalin oleh
   `webgis:impor` dari project statis (dibuat `tools/convert_bahaya_banjir.py`). Di server: salin file itu (tidak ikut git).
 
+## Cari Koordinat
+- `public/js/koordinat.js` = salinan dari project statis (`webgis/js/koordinat.js`), dimuat di `peta.blade.php` setelah app.js;
+  tombol `#tKoordinat` di toolbar kanan. Tidak butuh server/API (konversi UTM di browser).
+
 ## Tahapan
 - [x] Tahap 1–2: project, database, migrasi, impor data & akun awal
 - [x] Tahap 3: route data berlogin (titik, garis, kamus, SINBAD, layer tematik)
